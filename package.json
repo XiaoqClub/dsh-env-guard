@@ -1,0 +1,62 @@
+{
+  "name": "dsh-env-guard",
+  "version": "0.0.1",
+  "description": "Environment self-heal guard for DSH deployments: declarative rules restore files, JSON config keys and plugin-package integrity that container updates (Watchtower, docker pull) silently drop. Idempotent, atomic, zero dependencies.",
+  "type": "module",
+  "main": "lib/index.js",
+  "bin": {
+    "dsh-env-guard": "./bin/cli.js"
+  },
+  "engines": {
+    "node": ">=18.17",
+    "dsh": ">=0.2.1-rc.1 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "lib",
+    "bin",
+    "locale",
+    "docs",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "icon": "./icon.svg",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "docker",
+    "watchtower",
+    "self-healing",
+    "environment",
+    "integrity",
+    "self-heal",
+    "trong"
+  ],
+  "author": {
+    "name": "trong",
+    "url": "https://github.com/trongchen"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xiaoqclub/dsh-env-guard.git"
+  },
+  "homepage": "https://github.com/xiaoqclub/dsh-env-guard#readme",
+  "license": "MIT",
+  "bugs": "https://github.com/xiaoqclub/dsh-env-guard/issues"
+}

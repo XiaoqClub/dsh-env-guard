@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "环境自愈守卫",
+    "description": "自动恢复容器更新时会悄悄丢失的文件、JSON 配置项与插件包。声明式规则、幂等、零依赖。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

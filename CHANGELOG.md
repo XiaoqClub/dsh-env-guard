@@ -1,0 +1,23 @@
+# Changelog
+
+## 0.0.1 — 2026-12-02 (initial release)
+- Declarative self-heal engine, twelve rule kinds: `file-patch`, `file-write`,
+  `file-restore`, `ensure-lines`, `json-set`, `json-validate`,
+  `clean-stale-locks`, `tmp-cleanup`, `disk-check`, `dir-check`,
+  `dep-integrity`, `path-check` — zero dependencies, glob-aware,
+  `${DSH_HOME:}` / `${HOME}` / `~` path expansion.
+- Built-in `docker` preset (nine rules): app-boot root-include fallback (the
+  "settings cannot be saved" fix), npm registry mirror, billion-context
+  adminRelay, plugin package integrity repair, dead-pid profile-lock cleanup,
+  temp-file cleanup, profile manifest / billion-context JSON quarantine and
+  restore, volume writability, disk/inode headroom.
+- `update-sources` diagnostic: probes npm mirror / npm official / github and
+  records reachability in `status.json` (distinguishes network flakes from
+  broken configuration).
+- Environment diagnostics in every report: disk, DSH_HOME writability, Node
+  version, key environment variables.
+- Standard Schema `Config`, dsh bundle manifest, bilingual metadata
+  (en / zh), icon, CLI (`dsh-env-guard --preset docker --dry-run --json`).
+- docs/SCENARIOS.md + docs/SCENARIOS.zh.md: symptom → cause → fix catalog
+  covering ~30 failure modes, including the cases the guard deliberately
+  diagnoses instead of rewriting.

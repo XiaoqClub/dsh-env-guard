@@ -1,0 +1,8 @@
+# dsh-env-guard — profile patch layer (bundle patch).
+# Inserts one loader entry. The entry runs the guard's heal pass at module load
+# (before cordis composes the tree) and again in apply(). Override any config
+# key from ~/.dsh/profiles/<profile>/cordis.patch.yml with a row naming the
+# same id (the loader replaces `config` wholesale, it does not deep-merge).
+- insert:
+    - id: env-guard
+      name: 'dsh-env-guard'

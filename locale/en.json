@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Environment self-heal guard",
+    "description": "Restores the files, JSON settings and plugin packages that container updates silently drop. Declarative rules, idempotent, zero dependencies.",
+    "detail": "docs/DETAIL.md"
+  }
+}
