@@ -38,6 +38,7 @@ is harmless on a plain `npm` checkout or another OS.
 | `appboot-root-include-fallback` | `file-patch` | the `dsh-app-boot` root-include fallback line (otherwise profile reload fails with *profile reload requires the root Include entry* and settings cannot be saved) |
 | `npm-registry-mirror` | `ensure-lines` | `registry=…` in `~/.npmrc` and `<profile>/.npmrc` |
 | `billion-context-admin-relay` | `json-set` | `security.adminRelay: true` in `~/.config/billion-context/billion-context.json` (bili panel over a remote address) |
+| `pnpm-override-pin` | keep `pnpm.overrides[x]` equal to the running host version |
 | `plugin-package-integrity` | `dep-integrity` | plugin package directories under `<profile>/node_modules`: `file:` deps copied from their local source, registry deps fetched from `package-lock.json`'s `resolved` URL, content drift on `file:` deps synced |
 
 | `profile-manifest-valid` | `json-validate` | a corrupt `<profile>/package.json` (quarantine `.corrupt-<ts>`, restore `.envguard.bak`) |

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.3 — 2026-12-02
+- `pnpm-client-locale-override` is now **version-aware** (`pnpm-override-pin`): the pin is
+  read from the running `@deepseek-ai/dsh` — prerelease host → pin that exact version;
+  stable host → the override is removed. Upgrading the host no longer leaves a stale pin
+  that would block newer plugins.
+- `engines.dsh` widened to `>=0.2.1-rc.1 <1.0.0` so the guard keeps loading on future minor
+  releases; every rule degrades to `skipped` with a note when its anchor moves upstream.
+
 ## 0.0.2 — 2026-12-02
 - New preset rule `pnpm-client-locale-override`: pins `@deepseek-ai/dsh-client-locale`
   to `0.2.2-rc.5` in the profile's `pnpm.overrides`. Without it, `pnpm add` /

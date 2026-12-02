@@ -57,7 +57,7 @@
 |---|---|---|---|
 | G1 | 「检查更新」页整页红：`npm: fetch failed: github: Client network socket disconnected…`，红点 0.2.2-rc.5 → ? | 更新源（registry.npmjs.org / github.com）走透明代理时 TLS 握手被掐断，网络抖动；不是配置或插件故障 | ✅ 守卫 `diagnostics` 里的 `update-sources` 每轮探测三个源并记入 `status.json`，可区分「网络抖动」与「配置坏」。缓解：稍后重试；「默认下载源」选 npm（npm 源读取 `.npmrc`，守卫已保证其指向镜像） |
 
-| G2 | 装/升级插件报 `ERR_PNPM_NO_MATCHING_VERSION @deepseek-ai/dsh-client-locale@>=0.2.2 <0.3.0-0`，随后 `node_modules` 里包被删（「包不可用」） | 某插件声明了稳定版 `>=0.2.2`，而源上只有 `0.2.2-rc.x` 预发布 | ✅ preset 规则 `pnpm-client-locale-override` 在 profile `package.json` 写 `pnpm.overrides["@deepseek-ai/dsh-client-locale"]="0.2.2-rc.5"`，之后 `pnpm add/install` 正常（实测 1.7–2.5 秒）。同类预发布缺口按其包名照此加一条 override 即可 |
+| G2 | 装/升级插件报 `ERR_PNPM_NO_MATCHING_VERSION @deepseek-ai/dsh-client-locale@>=0.2.2 <0.3.0-0`，随后 `node_modules` 里包被删（「包不可用」） | 某插件声明了稳定版 `>=0.2.2`，而源上只有 `0.2.2-rc.x` 预发布 | ✅ preset 规则 `pnpm-client-locale-override`（kind `pnpm-override-pin`）把 `pnpm.overrides["@deepseek-ai/dsh-client-locale"]` **对齐当前运行的宿主版本**：宿主是预发布版则固定为该版本，宿主是稳定版则删除该 override——升级宿主后自动跟随，不会留下过期的 pin。实测装/升级 0.8–2.5 秒完成 |
 
 ## F. 无法自动修复时怎么查
 

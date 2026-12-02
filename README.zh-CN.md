@@ -25,6 +25,7 @@ dsh plugin --profile web add file:/path/to/dsh-env-guard
 | `appboot-root-include-fallback` | `file-patch` | `dsh-app-boot` 的 root-include 回退补丁（否则 profile 重载报 *profile reload requires the root Include entry*，表现为「设置无法保存」） |
 | `npm-registry-mirror` | `ensure-lines` | `~/.npmrc` 与 `<profile>/.npmrc` 中的 `registry=…` |
 | `billion-context-admin-relay` | `json-set` | `security.adminRelay: true`（bili 面板远程访问依赖） |
+| `pnpm-override-pin` | 让 `pnpm.overrides[x]` 始终等于当前运行的宿主版本 |
 | `plugin-package-integrity` | `dep-integrity` | `<profile>/node_modules` 下的插件包目录：`file:` 依赖从本地源目录拷回，registry 依赖按 `package-lock.json` 的 `resolved` 地址拉取解包，`file:` 依赖内容漂移自动同步 |
 | `profile-manifest-valid` | `json-validate` | `<profile>/package.json` 损坏时隔离成 `.corrupt-<ts>` 并从 `.envguard.bak` 恢复 |
 | `billion-context-json-valid` | `json-validate` | 同上，针对 `billion-context.json` |
