@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.2 — 2026-12-02
+- New preset rule `pnpm-client-locale-override`: pins `@deepseek-ai/dsh-client-locale`
+  to `0.2.2-rc.5` in the profile's `pnpm.overrides`. Without it, `pnpm add` /
+  `pnpm install` in a profile fails with `ERR_PNPM_NO_MATCHING_VERSION` because
+  some plugins require a stable `>=0.2.2 <0.3.0-0` that the registry only
+  publishes as prereleases — which is what made plugin installs and upgrades
+  delete packages and leave bundles "package unavailable".
+
 ## 0.0.1 — 2026-12-02 (initial release)
 - Declarative self-heal engine, twelve rule kinds: `file-patch`, `file-write`,
   `file-restore`, `ensure-lines`, `json-set`, `json-validate`,

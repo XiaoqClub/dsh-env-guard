@@ -58,6 +58,8 @@ rule in config; ⚠️ = diagnosed only, needs a human.
 |---|---|---|---|
 | G1 | The "check for updates" page is all red: `npm: fetch failed: github: Client network socket disconnected…`, dot shows `0.2.2-rc.5 → ?` | The update sources (registry.npmjs.org / github.com) get their TLS cut mid-handshake by the transparent proxy — flaky network, not a config or plugin fault | ✅ the guard's `update-sources` diagnostic probes all three sources each pass into `status.json`, separating "network flake" from "config broken". Mitigation: retry later; pick npm as the preferred download source (npm reads `.npmrc`, which the guard keeps pointed at the mirror) |
 
+| G2 | Install/upgrade fails with `ERR_PNPM_NO_MATCHING_VERSION @deepseek-ai/dsh-client-locale@>=0.2.2 <0.3.0-0` and packages get deleted ("package unavailable") | a plugin demands a stable `>=0.2.2` while the registry only ships `0.2.2-rc.x` prereleases | ✅ preset rule `pnpm-client-locale-override` writes `pnpm.overrides["@deepseek-ai/dsh-client-locale"]="0.2.2-rc.5"` in the profile `package.json`; `pnpm add/install` then works (1.7–2.5 s measured). Add one override per package with the same prerelease gap |
+
 ## F. When nothing can be auto-fixed
 
 1. Last report: `cat $DSH_HOME/env-guard/status.json` (per-rule `action`, backup paths).

@@ -1,6 +1,6 @@
 {
   "name": "dsh-env-guard",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Environment self-heal guard for DSH deployments: declarative rules restore files, JSON config keys and plugin-package integrity that container updates (Watchtower, docker pull) silently drop. Idempotent, atomic, zero dependencies.",
   "type": "module",
   "main": "lib/index.js",
