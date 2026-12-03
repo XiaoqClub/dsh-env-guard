@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.0.5 — 2026-12-03
+- `pnpm-version-pin` now pins a **major line** (`9`) instead of an exact patch: the highest 9.x
+  on the registry is installed and followed automatically, while a new major (10/11/12…) is only
+  reported (`diagnostics: pnpm-version`, level `info`) — never adopted silently, because a new
+  major changes the store layout and lockfile semantics, which is what turned one `corepack`
+  switch into an empty `node_modules`.
+- `dep-integrity` now repairs `http(s)://…tgz` dependencies (GitHub tag tarballs) by fetching the
+  URL directly; `dep-version-check` skips them (they are not registry versions).
+- docs: how to take a version that only exists on GitHub (`pnpm` cannot use `github:` specs
+  without a `git` binary — a plain tarball URL works and stays reproducible in the lockfile).
 ## 0.0.4 — 2026-12-03
 - New rule kind `pnpm-runtime` (preset rule `pnpm-version-pin`): keeps a known-good pnpm
   (default 9.15.9) at `<prefix>/lib/node_modules/pnpm`, re-points `<prefix>/bin/pnpm` at it,

@@ -26,7 +26,7 @@ dsh plugin --profile web add file:/path/to/dsh-env-guard
 | `npm-registry-mirror` | `ensure-lines` | `~/.npmrc` 与 `<profile>/.npmrc` 中的 `registry=…` |
 | `billion-context-admin-relay` | `json-set` | `security.adminRelay: true`（bili 面板远程访问依赖） |
 | `pnpm-override-pin` | 让 `pnpm.overrides[x]` 始终等于当前运行的宿主版本 |
-| `pnpm-runtime` | 保持已知可用的 pnpm（默认 9.15.9）装在 `/usr/local/lib/node_modules/pnpm` 并重指 `/usr/local/bin/pnpm`，同时给 profile 写 `packageManager`；corepack 换成新大版本会让 `node_modules` 被整目录重装 |
+| `pnpm-runtime` | 保持某个**主版本线**（默认 9.x）的 pnpm 装在 `/usr/local/lib/node_modules/pnpm` 并重指 `/usr/local/bin/pnpm`，9.x 的补丁/小版本自动跟随，同时给 profile 写 `packageManager`；更新的主版本只报告不自动采用（跨大版本会整目录重装） |
 | `dep-version-check` | 检查每个依赖版本是否真在源上（GitHub-only 的版本会让下一次 install 删库后失败），只报告不改动 |
 | `plugin-package-integrity` | `dep-integrity` | `<profile>/node_modules` 下的插件包目录：`file:` 依赖从本地源目录拷回，registry 依赖按 `package-lock.json` 的 `resolved` 地址拉取解包，`file:` 依赖内容漂移自动同步 |
 | `profile-manifest-valid` | `json-validate` | `<profile>/package.json` 损坏时隔离成 `.corrupt-<ts>` 并从 `.envguard.bak` 恢复 |

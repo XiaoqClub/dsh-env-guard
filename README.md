@@ -39,7 +39,7 @@ is harmless on a plain `npm` checkout or another OS.
 | `npm-registry-mirror` | `ensure-lines` | `registry=…` in `~/.npmrc` and `<profile>/.npmrc` |
 | `billion-context-admin-relay` | `json-set` | `security.adminRelay: true` in `~/.config/billion-context/billion-context.json` (bili panel over a remote address) |
 | `pnpm-override-pin` | keep `pnpm.overrides[x]` equal to the running host version |
-| `pnpm-runtime` | keep a known-good pnpm installed and linked (`/usr/local/bin/pnpm`) and pin `packageManager` — corepack repointing pnpm at a new major empties `node_modules` |
+| `pnpm-runtime` | keep a known-good pnpm **major line** installed and linked (`/usr/local/bin/pnpm`), follow its patch/minor upgrades, pin `packageManager`, and only *report* newer majors — corepack repointing pnpm at a new major empties `node_modules` |
 | `dep-version-check` | report dependency versions the registry does not have (GitHub-only pins) before an install wipes the tree |
 | `plugin-package-integrity` | `dep-integrity` | plugin package directories under `<profile>/node_modules`: `file:` deps copied from their local source, registry deps fetched from `package-lock.json`'s `resolved` URL, content drift on `file:` deps synced |
 
