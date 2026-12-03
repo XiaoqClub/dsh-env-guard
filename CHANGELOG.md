@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.6 — 2026-12-04
+- Supports the **admin image variant**, where DSH lives in `/opt/dsh` (its own volume) instead of
+  `/usr/local`: the app-boot patch now also probes `/opt/dsh/lib/node_modules/@deepseek-ai/dsh/`
+  (and honours `DSH_INSTALL_DIR`), so the "settings cannot be saved" fix keeps working after the
+  admin page switches DSH versions.
+- New diagnostics: `dsh-install` (which install tree is in use, and its version/variant) and
+  `docker-socket` (whether `/var/run/docker.sock` is mounted and which docker CLI is reachable).
+  Both are informational only — nothing is changed.
+
 ## 0.0.5 — 2026-12-03
 - `pnpm-version-pin` now pins a **major line** (`9`) instead of an exact patch: the highest 9.x
   on the registry is installed and followed automatically, while a new major (10/11/12…) is only

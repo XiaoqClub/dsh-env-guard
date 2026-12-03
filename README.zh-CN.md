@@ -77,7 +77,7 @@ dsh plugin --profile web add file:/path/to/dsh-env-guard
 
 ### 状态与日志
 
-- `$DSH_HOME/env-guard/status.json`：最近一次报告（逐条动作、备份路径、`ok`、`diagnostics` 环境体检：磁盘、DSH_HOME 可写性、Node 版本、关键环境变量）。关闭体检设 `diagnostics: false`。
+- `$DSH_HOME/env-guard/status.json`：最近一次报告（逐条动作、备份路径、`ok`、`diagnostics` 环境体检：磁盘、DSH_HOME 可写性、Node 版本、关键环境变量、pnpm 版本、更新源可达性、**DSH 安装树（/opt/dsh 或 /usr/local）**、**docker.sock 与 docker CLI**）。关闭体检设 `diagnostics: false`。
 - `$DSH_HOME/env-guard/env-guard.log`：每轮一行的追加日志。
 
 独立运行（可放进 cron 或健康检查）：
