@@ -58,6 +58,9 @@
 | G1 | 「检查更新」页整页红：`npm: fetch failed: github: Client network socket disconnected…`，红点 0.2.2-rc.5 → ? | 更新源（registry.npmjs.org / github.com）走透明代理时 TLS 握手被掐断，网络抖动；不是配置或插件故障 | ✅ 守卫 `diagnostics` 里的 `update-sources` 每轮探测三个源并记入 `status.json`，可区分「网络抖动」与「配置坏」。缓解：稍后重试；「默认下载源」选 npm（npm 源读取 `.npmrc`，守卫已保证其指向镜像） |
 
 | G2 | 装/升级插件报 `ERR_PNPM_NO_MATCHING_VERSION @deepseek-ai/dsh-client-locale@>=0.2.2 <0.3.0-0`，随后 `node_modules` 里包被删（「包不可用」） | 某插件声明了稳定版 `>=0.2.2`，而源上只有 `0.2.2-rc.x` 预发布 | ✅ preset 规则 `pnpm-client-locale-override`（kind `pnpm-override-pin`）把 `pnpm.overrides["@deepseek-ai/dsh-client-locale"]` **对齐当前运行的宿主版本**：宿主是预发布版则固定为该版本，宿主是稳定版则删除该 override——升级宿主后自动跟随，不会留下过期的 pin。实测装/升级 0.8–2.5 秒完成 |
+| G3 | `pnpm -v` 突然变成新的大版本（如 12.x），随后插件全部「包不可用」、`node_modules` 几乎空了 | 有东西跑了 `corepack enable`／把 `/usr/local/bin/pnpm` 改成 corepack shim。新 pnpm 裁剪逻辑不同，发现 `.modules.yaml` 不匹配就要求「整目录删除重装」，安装一失败就什么都不剩 | ✅ preset 规则 `pnpm-version-pin`（kind `pnpm-runtime`）从镜像重装固定版本 pnpm（9.15.9）、重指 bin 并写 `packageManager`；`scripts/env-guard-rescue.sh` 几秒重建整棵树 |
+| G4 | 更新器提示了一个源上根本没有的版本（例如把 `dsh-skill-mcp-panel@2.3.16` 写进清单，而 npm 最高只有 `2.3.12`），下一次安装删完 `node_modules` 就失败 | GitHub-only 的版本被钉进 `package.json`：pnpm 重新解析→找不到该版本→目录已被删 | ✅ preset 规则 `dependency-version-check`（kind `dep-version-check`）在安装前报出该包名与版本；处置=改钉回源上存在的版本，或让更新器排除该插件 |
+| G5 | `node_modules` 空了，守卫插件自身也不在，没有任何东西能自愈 | 鸡生蛋：修复工具就在坏掉的树里面 | ✅ `scripts/env-guard-rescue.sh`（独立脚本，仅需 sh + node）：固定 pnpm、写 `.npmrc` 设置、安装、恢复 `file:` 插件，再交给守卫。必须有 `node-linker=hoisted`——pnpm 9 默认 isolated，插件会解析不到 `zod`/`yaml` |
 
 ## F. 无法自动修复时怎么查
 

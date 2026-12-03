@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.0.4 — 2026-12-03
+- New rule kind `pnpm-runtime` (preset rule `pnpm-version-pin`): keeps a known-good pnpm
+  (default 9.15.9) at `<prefix>/lib/node_modules/pnpm`, re-points `<prefix>/bin/pnpm` at it,
+  and pins `packageManager` in the profile manifest. Corepack — or anything running
+  `corepack enable` — silently repoints `/usr/local/bin/pnpm` at a newer pnpm major. pnpm 12
+  prunes differently and its interactive "modules directory will be removed and reinstalled
+  from scratch" prompt leaves an empty `node_modules` when the install then fails: exactly the
+  "every plugin says package unavailable" state.
+- New rule kind `dep-version-check` (preset rule `dependency-version-check`): every non
+  `file:`/`link:` dependency version is looked up on the registry. A version that exists only
+  on GitHub (an updater writing `2.3.16` while npm stops at `2.3.12`) makes the next
+  `pnpm install` delete `node_modules` and then fail — now reported before it happens.
+- New preset rule `profile-npmrc-linker`: the profile `.npmrc` must declare
+  `node-linker=hoisted`. pnpm 9 defaults to the isolated linker, which leaves transitive
+  dependencies unhoisted (`require("zod")` fails from every plugin directory).
+- `scripts/env-guard-rescue.sh` + docs/RESCUE.md: standalone rebuild for the chicken-and-egg
+  case where the guard itself went away with `node_modules`. Drill: delete the whole
+  `node_modules`, run the script — 3.7 s to a working tree with 197 hoisted entries.
 ## 0.0.3 — 2026-12-02
 - `pnpm-client-locale-override` is now **version-aware** (`pnpm-override-pin`): the pin is
   read from the running `@deepseek-ai/dsh` — prerelease host → pin that exact version;

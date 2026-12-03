@@ -39,6 +39,8 @@ is harmless on a plain `npm` checkout or another OS.
 | `npm-registry-mirror` | `ensure-lines` | `registry=…` in `~/.npmrc` and `<profile>/.npmrc` |
 | `billion-context-admin-relay` | `json-set` | `security.adminRelay: true` in `~/.config/billion-context/billion-context.json` (bili panel over a remote address) |
 | `pnpm-override-pin` | keep `pnpm.overrides[x]` equal to the running host version |
+| `pnpm-runtime` | keep a known-good pnpm installed and linked (`/usr/local/bin/pnpm`) and pin `packageManager` — corepack repointing pnpm at a new major empties `node_modules` |
+| `dep-version-check` | report dependency versions the registry does not have (GitHub-only pins) before an install wipes the tree |
 | `plugin-package-integrity` | `dep-integrity` | plugin package directories under `<profile>/node_modules`: `file:` deps copied from their local source, registry deps fetched from `package-lock.json`'s `resolved` URL, content drift on `file:` deps synced |
 
 | `profile-manifest-valid` | `json-validate` | a corrupt `<profile>/package.json` (quarantine `.corrupt-<ts>`, restore `.envguard.bak`) |
@@ -136,3 +138,14 @@ Version compatibility is declared through `engines.dsh`
 ## License
 
 MIT © trong
+
+## Rescue script (when the guard itself is gone)
+
+The guard lives in `<profile>/node_modules`, so a wiped tree removes the thing that would
+have repaired it. `scripts/env-guard-rescue.sh` is standalone (shell + node): it pins pnpm,
+writes the `.npmrc` linker settings, runs `pnpm install`, restores `file:` plugins from
+`local/`, then hands over to the guard.
+
+```sh
+sh scripts/env-guard-rescue.sh /root/.dsh/profiles/web
+```
