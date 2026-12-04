@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.7 — 2026-12-04
+- `billion-context-admin-relay` now **creates** `~/.config/billion-context/billion-context.json`
+  when it is missing (`createFile: true`). Previously the rule was silently skipped on a fresh
+  container — exactly when the bili panel's first fetch happens — which left the panel failing with
+  `Failed to fetch /__bili/?embed=1`.
+- `profile-npmrc-linker` also writes `ignore-workspace-root-check=true`, so `pnpm add <plugin>`
+  from the plugin manager no longer aborts with
+  `ERR_PNPM_ADDING_TO_ROOT` when the profile carries a `pnpm-workspace.yaml`.
+
 ## 0.0.6 — 2026-12-04
 - Supports the **admin image variant**, where DSH lives in `/opt/dsh` (its own volume) instead of
   `/usr/local`: the app-boot patch now also probes `/opt/dsh/lib/node_modules/@deepseek-ai/dsh/`
